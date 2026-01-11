@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { Note } from '../types/note';
+import type { Note } from '../types/note';
 
 // 1. Описуємо інтерфейси відповідей
 export interface FetchNotesResponse {

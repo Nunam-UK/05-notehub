@@ -7,11 +7,10 @@ interface ModalProps {
   onClose: () => void;
 }
 
-
-const modalRoot = document.querySelector('#modal-root') as HTMLElement;
-
 const Modal = ({ children, onClose }: ModalProps) => {
- 
+  
+  const modalRoot = document.querySelector('#modal-root');
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code === 'Escape') onClose();
@@ -19,9 +18,13 @@ const Modal = ({ children, onClose }: ModalProps) => {
 
     window.addEventListener('keydown', handleKeyDown);
     
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+    document.body.style.overflow = 'hidden';
 
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'unset';
+    };
+  }, [onClose]);
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -29,7 +32,9 @@ const Modal = ({ children, onClose }: ModalProps) => {
     }
   };
 
- 
+  
+  if (!modalRoot) return null;
+
   return createPortal(
     <div className={css.backdrop} onClick={handleBackdropClick}>
       <div className={css.modal}>

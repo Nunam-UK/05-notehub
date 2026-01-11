@@ -8,6 +8,7 @@ import Modal from '../Modal/Modal';
 import NoteForm from '../NoteForm/NoteForm';
 import Pagination from '../Pagination/Pagination';
 import css from './App.module.css';
+import type { NoteFormValues } from '../NoteForm/NoteForm';
 
 function App() {
   const queryClient = useQueryClient();
