@@ -5,12 +5,18 @@ import type { Note } from '../types/note';
 export interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
-  currentPage: number;
+  
+}
+
+export interface CreateNotePayload {
+  title: string;
+  content: string;
+  tag: Note['tag']; 
 }
 
 // 2. Створюємо інстанс axios (спочатку налаштовуємо базу)
 const TOKEN = import.meta.env.VITE_NOTEHUB_TOKEN;
-console.log("Мій токен:", TOKEN);
+
 
 const noteService = axios.create({
   baseURL: 'https://notehub-public.goit.study/api',
@@ -32,7 +38,7 @@ export const fetchNotes = async (page: number = 1, search: string = ''): Promise
 };
 
 // 4. Функція створення нотатки (POST)
-export const createNote = async (noteData: Omit<Note, 'id'>): Promise<Note> => {
+export const createNote = async (noteData: CreateNotePayload): Promise<Note> => {
 
   const { data } = await noteService.post<Note>('/notes', noteData);
   return data;

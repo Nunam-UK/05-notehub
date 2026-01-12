@@ -7,6 +7,8 @@ export interface Note {
     title: string,
     content: string,
     tag: NoteTag
+    createdAt: string; 
+    updatedAt: string;
 }
 
 
